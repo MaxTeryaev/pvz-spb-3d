@@ -11,7 +11,10 @@
 * { box-sizing:border-box } html,body { margin:0; height:100%; overflow:hidden; background:#161618; color:var(--ink) }
 button,a { font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-decoration:none } :focus-visible { outline:2px solid var(--hot); outline-offset:2px }
 [hidden] { display:none !important }
-#gl,#fade,#photo { position:fixed; inset:0; width:100%; height:100% } #gl { touch-action:none; cursor:grab } #gl:active { cursor:grabbing }
+#tip { position:fixed; left:0; top:0; pointer-events:none; padding:7px 10px; white-space:nowrap } #tip b { display:block; font-size:15px } #tip span { font-size:12px; opacity:.75 } #planBtn { margin-left:8px }
+#gl,#fade,#photo,#dims { position:fixed; inset:0; width:100%; height:100% } #css3d { position:fixed; inset:0; pointer-events:none } #css3d iframe { border:0; pointer-events:none }
+#dims { pointer-events:none; display:none } [data-plan=true] #dims { display:block } #dims path { stroke:var(--hot); stroke-width:1.5; fill:none } #dims text { fill:#fff; font-size:12.5px; font-weight:600; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:#161618; stroke-width:4px; stroke-linejoin:round }
+[data-plan=true] #bottom { display:none } #act button[aria-pressed=true],#act button[aria-pressed=true]:hover { background:#fff; color:#111 } #gl { touch-action:none; cursor:grab } #gl:active { cursor:grabbing }
 #fade { pointer-events:none; opacity:0; transition:opacity .6s }
 #photo { background:#161618; display:none } #photo img { width:100%; height:100%; object-fit:contain } [data-photo=true] #photo { display:block }
 .panel { background:var(--bg); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
@@ -28,21 +31,23 @@ button,a { font:inherit; color:inherit; background:none; border:0; cursor:pointe
 #hint { padding:9px 14px; font-size:13.5px; text-align:center; transition:opacity .5s } #hint.off,[data-photo=true] #hint { opacity:0 }
 #load { position:fixed; left:50%; top:50%; translate:-50% -50%; padding:16px 20px; width:min(280px,80vw); text-align:center } #bar { height:4px; border-radius:2px; background:var(--line); margin-top:12px; overflow:hidden } #bar i { display:block; height:100%; width:0; background:var(--hot); transition:width .2s }
 .touch { display:none } @media (pointer:coarse) { .touch { display:inline } .mouse { display:none } }
-@media (max-width:640px) { #variant button,#act button,#act a { padding:8px 10px; font-size:14px } #views button { width:92px } #top { flex-wrap:wrap } }
+@media (max-width:640px) { #variant button,#act button,#act a { padding:8px 10px; font-size:14px } #views button { width:92px } #top { flex-wrap:wrap } #act { flex-wrap:wrap } }
 @media (max-height:480px) { #views img { display:none } #hint { display:none } }
 </style>
 </head>
 <body data-photo="false">
 <canvas id="gl" aria-label="Интерактивная модель помещения"></canvas><canvas id="fade"></canvas>
+<svg id="dims" aria-label="Длины стен"></svg>
 <div id="photo"><img alt="Фото ракурса"></div>
 <div id="top">
-  <div id="variant" class="panel" role="group" aria-label="Цвет стен"><button data-v="white">Белые стены</button><button data-v="black">Чёрные стены</button></div>
-  <div id="act" class="panel"><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button><a id="save" download>Скачать</a><button id="photoBtn">Фото</button></div>
+  <div id="variant" class="panel" role="group" aria-label="Цвет стен"><button data-v="white">Белые стены</button><button data-v="black">Чёрные стены</button><button id="planBtn" aria-pressed="false">Вид сверху</button></div>
+  <div id="act" class="panel"><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button><a id="save" download>Скачать</a><button id="sound" aria-pressed="false">Звук</button><button id="roofBtn" aria-pressed="false">Без крыши</button><button id="dimBtn" aria-pressed="false">Размеры</button><button id="photoBtn">Фото</button></div>
 </div>
 <div id="bottom">
-  <div id="hint" class="panel"><span class="mouse">Мышь: осмотреться. Колесо или W A S D: идти. Q и E: ниже и выше.</span><span class="touch">Один палец: осмотреться. Два пальца: идти.</span></div>
+  <div id="hint" class="panel"><span class="mouse">Мышь: осмотреться. Колесо: приблизить. W A S D: идти. Q и E: ниже и выше.</span><span class="touch">Один палец: осмотреться. Два пальца: идти.</span></div>
   <div id="title" aria-live="polite"></div><div id="views" class="panel"></div>
 </div>
+<div id="tip" class="panel" hidden></div>
 <div id="load" class="panel" role="status"><span id="msg">Загружаю помещение</span><div id="bar"><i></i></div></div>
 <script type="module" src="app.js"></script>
 </body>
