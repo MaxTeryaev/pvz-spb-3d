@@ -14,7 +14,7 @@ button,a { font:inherit; color:inherit; background:none; border:0; cursor:pointe
 #tip { position:fixed; left:0; top:0; pointer-events:none; padding:7px 10px; white-space:nowrap } #tip b { display:block; font-size:15px } #tip span { font-size:12px; opacity:.75 } #planBtn { margin-left:8px }
 #gl,#fade,#photo,#dims { position:fixed; inset:0; width:100%; height:100% } #css3d { position:fixed; inset:0; pointer-events:none } #css3d iframe { border:0; pointer-events:none }
 #dims { pointer-events:none; display:none } [data-plan=true] #dims { display:block } #dims path { stroke:var(--hot); stroke-width:1.5; fill:none } #dims text { fill:#fff; font-size:12.5px; font-weight:600; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:#161618; stroke-width:4px; stroke-linejoin:round }
-[data-plan=true] #bottom { display:none } #act button[aria-pressed=true],#act button[aria-pressed=true]:hover { background:#fff; color:#111 } #gl { touch-action:none; cursor:grab } #gl:active { cursor:grabbing }
+[data-plan=true] #bottom { display:none } #act button[aria-pressed=true],#act button[aria-pressed=true]:hover { background:#fff; color:#111 } html,body { overscroll-behavior:none; touch-action:none } #gl { touch-action:none; cursor:grab } #gl:active { cursor:grabbing }
 #fade { pointer-events:none; opacity:0; transition:opacity .6s }
 #photo { background:#161618; display:none } #photo img { width:100%; height:100%; object-fit:contain } [data-photo=true] #photo { display:block }
 .panel { background:var(--bg); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
